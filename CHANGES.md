@@ -3,13 +3,13 @@
 本插件同时承担「施工队路由」和「DSH 桌面极速出码 / 工具白名单 / 员工并发、省钱压缩与看门狗」。
 独立包 `plugins/dsh-flow-tune` 已停用，请只改本目录，并用 `node apply.mjs` 同步 profile。
 
-## v3.9.0 (2026-11-29) Claude 工作方式融合（原 `dsh-claude-preset` 并入本插件）
+## v3.9.0 (2026-11-29) Claude 工作方式融合（内置到本插件）
 
-1. **能力移植**：新增 `claude-merge.mjs`，把 `dsh-claude-preset` 的全部行为提示词与工具描述改写搬进本插件；那个独立预设现在可以彻底删除，不再需要在预设里引用它。
+1. **能力内置**：新增 `claude-merge.mjs`，行为提示词与工具描述改写随插件一起分发，装好即生效，不需要另外安装任何预设。
 2. **提示词正文**：`claude-prompt.txt` 按字面注入到 `deployment:persona-prefix`（不做 `{{变量}}` 扫描），同时把 `harness:identity` 置空以接管原身份段。覆盖范围包括任务边界（禁顺手重构、禁兼容壳、禁为假想未来设计）、执行前可逆性判断、交付边界与"一轮做完"、报告真实性、纠正克制、沟通可读性、代码注释与安全边界。
 3. **工具描述改写**：`claude-tools/*.txt` 改写 `write`、`edit`、`todo_write`、`subagent`、`subagent_fork` 五条描述；保留 `dsh-tool-subagent` 追加在末尾的路由/模型选择说明（按 `Omit provider…` 段正则捕获后拼回）。`tool:write`、`tool:edit` 两个内置段落被置空，避免同一规则说两遍。
 4. **不改写 `glob` / `grep`**：`dsh-tool-fs-search` 的 post-execute 用定义对象同一性决定是否把超限结果落盘，改写会让"完整列表已存文件"失效。
-5. **注册方式**：改为按 agent 作用域逐会话注册（`agent/created` 挂载、`agent/disposed` 拆除、启动时补挂已在跑的会话）。原版靠预设作用域挂载，同名段插进 global 层会抛 duplicate。副作用：这 5 条工具变成 agent 本地注册，不再受 `tools.restrict()` 的 deny 影响——它们本来就在核心白名单里，无实际差别。
+5. **注册方式**：改为按 agent 作用域逐会话注册（`agent/created` 挂载、`agent/disposed` 拆除、启动时补挂已在跑的会话）。同名段若插进 global 层会抛 duplicate，只有更近的作用域才是覆盖。副作用：这 5 条工具变成 agent 本地注册，不再受 `tools.restrict()` 的 deny 影响——它们本来就在核心白名单里，无实际差别。
 6. **开关**：`Config` 新增 `claudePrompt`、`claudeTools`（默认均为 `true`，`volatile()`）。面板改动写回 profile，但插件只在挂载时读一次，需要完全退出 DSH 重开才生效。
 7. **为什么保留**：这套提示词解决的是"施工队省 token 纪律被过度执行"的另一面——只给结论、不解释因果、把半成品说成完成。它与 `HUMAN_READABLE_RULE`、`FRONTEND_VISUAL_RULE` 互补，前者管工程行为与工具使用，后者管对终端用户的输出。
 

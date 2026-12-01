@@ -1,5 +1,5 @@
 /**
- * Claude Code 行为提示词 + 工具描述改写（从 dsh-claude-preset 移植进来的能力）。
+ * Claude Code 行为提示词 + 工具描述改写。
  *
  * 文案放在同目录的纯文本文件里（claude-prompt.txt、claude-tools/*.txt），改文案
  * 不用碰 JS 转义；对应文件缺失时该条改写自动跳过。

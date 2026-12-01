@@ -134,7 +134,7 @@ export const Config = z.object({
   soloMain: z.boolean().default(false).volatile(),
   // Local-model & Codex/Claude-style fast coding switch (default ON).
   localBoost: z.boolean().default(true).volatile(),
-  // Claude Code 提示词正文 + 工具描述改写（原 dsh-claude-preset 的能力）。
+  // Claude Code 提示词正文 + 工具描述改写。
   // 关掉后回到 DSH 原生提示词与工具描述；改动要完全退出重开才生效。
   claudePrompt: z.boolean().default(true).volatile(),
   claudeTools: z.boolean().default(true).volatile(),
