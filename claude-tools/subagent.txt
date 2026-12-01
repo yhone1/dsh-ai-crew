@@ -1,0 +1,8 @@
+Launch an independently managed fresh subagent with no memory of prior runs, and immediately return its name. If you are still online when it finishes, the runtime automatically delivers its completion notice (which includes the final answer unless the child sent you a message just before finishing). Use `send_message` to steer it while running or continue its conversation after it finishes.
+
+## When to use & usage notes
+- Use `subagent` when a task matches a specialized subagent role, for parallelizing independent open-ended investigations, or to protect the main context window from noisy intermediate outputs. Avoid duplicating work subagents are already doing.
+- Always include a short `description` (3-5 words) summarizing what the agent will do, and write a self-contained `prompt` explaining what you are trying to accomplish, what you have already learned or ruled out, and whether you expect the agent to edit code or only do research.
+- Never delegate understanding: don't write "based on your findings, fix the bug" or "based on the research, implement it." Write prompts that prove you understood (file paths, line numbers, what specifically to change).
+- Launch independent subagents in parallel in a single assistant message, then continue other useful work or end your turn when only waiting remains — do NOT sleep or poll. Never fabricate or predict results before the completion notification arrives.
+- When the agent finishes, its final report is not directly visible to the user — send a concise summary of verified results to the user. Trust but verify: when an agent writes or edits code, inspect the actual changes before reporting completion.

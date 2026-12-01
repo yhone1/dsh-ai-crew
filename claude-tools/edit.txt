@@ -1,0 +1,9 @@
+Performs exact string replacements in an existing UTF-8 text file.
+
+Usage:
+- You should `read` the file in this conversation before editing it unless you just created or edited it in this session.
+- Provide `file_path` before `old_string` and `new_string` in the arguments.
+- `old_string` must match the file literally, including exact indentation (tabs/spaces), and be unique when `replace_all` is false — the edit fails otherwise. Strip any line-number prefix from `read` output before matching.
+- Use `replace_all: true` for replacing and renaming strings across the entire file (e.g., renaming a variable). Use an empty `new_string` to delete the matched text.
+- ALWAYS prefer editing existing files in the codebase. NEVER write new files unless explicitly required.
+- Only use emojis if the user explicitly requests it. Avoid adding emojis to files unless asked.

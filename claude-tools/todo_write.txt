@@ -1,0 +1,18 @@
+Use this tool to create and manage a structured task list for your current session. The list is rendered to the user as your working plan.
+
+## When to Use This Tool
+Use this tool proactively in these scenarios:
+1. Complex multi-step tasks — when a task requires 3 or more distinct steps or actions.
+2. Non-trivial tasks requiring careful planning or multiple operations.
+3. User explicitly requests a todo list or provides multiple tasks.
+4. After receiving new instructions — add concrete tasks before starting work.
+
+## When NOT to Use This Tool
+Skip using this tool when there is only a single, straightforward, or purely informational task (fewer than 3 trivial steps).
+
+## Schema and Task Management
+- Send the COMPLETE `todos` list each call; it replaces the previous list.
+- Each item has `content` (a short imperative description such as "Fix authentication bug") and `status` (`"pending"` | `"in_progress"` | `"completed"`).
+- Update task status in real time: mark a task `in_progress` BEFORE starting it (multiple tasks may be `in_progress` concurrently only when work is genuinely running in parallel).
+- Mark each task `completed` IMMEDIATELY after finishing it — never batch completions, and never mark a task `completed` while tests are failing, implementation is partial, or errors remain unresolved.
+- Remove tasks that are no longer relevant from the list.

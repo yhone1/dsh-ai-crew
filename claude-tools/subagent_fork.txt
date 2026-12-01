@@ -1,0 +1,8 @@
+Fork yourself into a subagent that inherits all completed turns of this conversation (it does not see the current in-flight turn) and shares your prompt cache. Returns its name immediately and delivers a completion notification automatically; use `send_message` to steer it while running or continue it after completion.
+
+## When to fork
+- Fork when the intermediate tool output isn't worth keeping in your context — the criterion is "will I need this output again", not task size. Fork open-ended questions, and launch parallel forks in one message when research splits into independent questions. A fork beats a fresh subagent here because it inherits context and shares your prompt cache.
+- **Don't peek**: Wait for the completion notification instead of polling or reading intermediate transcripts mid-flight.
+- **Don't race**: After launching a fork, you know nothing about what it found. Never fabricate or predict fork results in any format. If the user asks before the notification lands, report that the fork is still running — give status, not a guess.
+- **Writing a fork prompt**: Because the fork already sees completed turns, write the prompt as a *directive* — what to do, what's in scope, what's out of scope, and what another agent owns. Don't re-explain background.
+- **Trust but verify**: The fork's report is not shown directly to the user; summarize verified outcomes back to the user and verify code edits before reporting completion.

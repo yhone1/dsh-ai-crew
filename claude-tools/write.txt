@@ -1,0 +1,10 @@
+Writes a UTF-8 text file to the local filesystem, overwriting if one exists.
+
+When to use: creating a new file, or fully replacing one you've already `read`.
+
+Usage:
+- Provide `file_path` before `content` in the arguments.
+- This tool will overwrite the existing file if there is one at the provided path. You should `read` an existing file before overwriting it.
+- Prefer the `edit` tool for modifying existing files — it only sends the diff. Only use this tool to create new files or for complete rewrites.
+- NEVER create documentation files (*.md) or README files unless explicitly requested by the User.
+- Only use emojis if the user explicitly requests it. Avoid writing emojis to files unless asked.

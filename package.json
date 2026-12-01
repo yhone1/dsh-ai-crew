@@ -1,10 +1,13 @@
 {
   "name": "dsh-ai-crew",
-  "version": "1.0.0",
+  "version": "3.8.2",
   "private": false,
   "type": "module",
-  "description": "Assign different AI models to different work inside one main session.",
+  "description": "DeepSeek Harness 施工队：主代理 + 工人路由。内置极速出码白名单、主模型自动跟随外层选择、前端视觉验收闭环、端口探活防重起预览服务及员工并发/压缩/看门狗护栏。",
   "license": "MIT",
+  "scripts": {
+    "test": "node --test test-dev-guard.mjs"
+  },
   "keywords": [
     "dsh",
     "dsh-plugin",
@@ -18,20 +21,41 @@
   "homepage": "https://github.com/yhone1/dsh-ai-crew#readme",
   "exports": {
     ".": "./index.js",
+    "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
   "files": [
     "index.js",
+    "client.js",
+    "claude-merge.mjs",
+    "claude-prompt.txt",
+    "claude-tools/*.txt",
+    "apply.mjs",
+    "audit.mjs",
+    "chunk-compact.mjs",
     "cordis.patch.yml",
     "locale/*.json",
     "README.md",
+    "CHANGES.md",
     "LICENSE",
     "icon.svg"
   ],
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.19.0"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-model-selection"
+      ]
     }
   }
 }
