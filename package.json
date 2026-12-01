@@ -1,6 +1,6 @@
 {
   "name": "dsh-ai-crew",
-  "version": "3.8.2",
+  "version": "3.9.0",
   "private": false,
   "type": "module",
   "description": "DeepSeek Harness 施工队：主代理 + 工人路由。内置极速出码白名单、主模型自动跟随外层选择、前端视觉验收闭环、端口探活防重起预览服务及员工并发/压缩/看门狗护栏。",
